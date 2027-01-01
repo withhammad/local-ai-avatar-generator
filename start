@@ -1,0 +1,5 @@
+#!/bin/bash
+# Starts the app and opens it in your browser. Stop it with Ctrl-C.
+cd "$(dirname "$0")"
+[ -x .venv/bin/python ] || { echo "Run: bash scripts/setup.sh."; exit 1; }
+exec .venv/bin/python -m second_take start "$@"

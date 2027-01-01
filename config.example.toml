@@ -1,0 +1,19 @@
+# Copy this file to config.toml when you want to change where things are. Without it everything stays in this folder.
+
+[paths]
+# data = "/Volumes/Big disk/second-take-data"
+# models = "models"
+# trained = ["/path/to/avatars", "/path/to/voices"]    faces and voices that were trained before; the app links to them and never changes them
+
+[engine]
+# device = "cpu"                                       work on the processor only, slower, while something else needs the graphics chip
+
+[models]
+# Use files that are already on this computer instead of downloading them again.
+# voice = "/path/to/chatterbox"                        folder with t3_cfg.safetensors, s3gen.safetensors, ...
+# words = "/path/to/ggml-large-v3-turbo-q5_0.bin"
+# ears = "/path/to/whisper-tiny"
+# face = "/path/to/face_landmarker.task"
+# eyes = "/path/to/sd-vae-ft-mse"
+# sharp = "/path/to/realesrgan-folder"
+# judge = "/path/to/syncnet_v2.model"

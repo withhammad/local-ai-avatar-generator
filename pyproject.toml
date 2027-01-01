@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "second-take"
+version = "0.1.0"
+description = "Local AI avatar studio: train a talking head on your own videos and voice, type a script, get a lip-synced video. Everything stays on your computer."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+dependencies = [
+    "chatterbox-tts==0.1.7",
+    "setuptools<81",                    # the watermark of the voice model still needs pkg_resources
+    "diffusers>=0.29",
+    "fastapi>=0.115",
+    "librosa>=0.11",
+    "mediapipe>=0.10.14",
+    "numpy>=2",
+    "opencv-contrib-python>=4.9",
+    "pillow>=10",
+    "python-multipart>=0.0.18",
+    "safetensors>=0.5",
+    "scipy>=1.11",
+    "soundfile>=0.12",
+    "torch==2.6.0",
+    "torchaudio==2.6.0",
+    "transformers==5.2.0",
+    "uvicorn>=0.30",
+]
+
+[project.scripts]
+second-take = "second_take.__main__:main"
+
+[dependency-groups]
+dev = ["httpx>=0.27"]
+
+[tool.setuptools.packages.find]
+include = ["second_take*"]
+
+[tool.uv]
+# chatterbox-tts lists three packages that this app never uses. pykakasi (Japanese) is GPL-3.0, so it is kept out on purpose.
+override-dependencies = [
+    "numpy>=2,<2.5",                          # its "numpy<2" is older than the face tracker needs; tested together here
+    "pykakasi ; python_version < '3'",
+    "spacy-pkuseg ; python_version < '3'",
+    "gradio ; python_version < '3'",
+]
+# the exact versions this release was tested with
+constraint-dependencies = [
+    "fastapi==0.163.2", "starlette==0.52.1", "networkx==3.6.1", "scikit-learn==1.9.1", "pycparser==3.12",
+    "opencv-contrib-python==5.1.0.95", "mediapipe==1.5.0", "scipy==1.17.1", "numpy==2.4.6",
+]

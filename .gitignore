@@ -1,0 +1,69 @@
+# ---------------------------------------------------------------------------
+# PRIVACY FIRST. A face, a voice and a trained model are a likeness of a real
+# person. None of them ever belongs in this repository.
+# ---------------------------------------------------------------------------
+/data/
+/models/
+/config.toml
+
+# media of any kind (exceptions below: docs/images holds pictures the owner chose to show)
+*.mp4
+*.mov
+*.m4v
+*.mkv
+*.webm
+*.avi
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.flac
+*.ogg
+*.jpg
+*.jpeg
+*.heic
+*.png
+*.npy
+*.npz
+
+# weights and checkpoints
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.safetensors
+*.onnx
+*.task
+*.tflite
+*.model
+*.gguf
+
+# pictures used by the README (the owner's own face, by his choice) and by the app itself
+!/docs/images/*.png
+!/web/app/icon.png
+!/web/public/*.png
+
+# keys and local settings
+.env
+.env.*
+*.pem
+*.key
+
+# tools
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+node_modules/
+/web/.next/
+/web/out/
+/web/next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+.playwright-mcp/
+.impeccable/
+
+# pictures made for showing the app
+/screenshots/

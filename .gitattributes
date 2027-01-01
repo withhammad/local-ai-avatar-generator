@@ -1,0 +1,5 @@
+second_take/screens/** linguist-generated=true -diff
+uv.lock linguist-generated=true -diff
+web/pnpm-lock.yaml linguist-generated=true -diff
+*.sh text eol=lf
+start text eol=lf
