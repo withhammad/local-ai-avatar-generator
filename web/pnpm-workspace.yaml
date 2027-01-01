@@ -1,0 +1,18 @@
+overrides:
+  'graceful-fs': 4.2.11
+  'source-map-js': 1.2.2
+  '@tailwindcss/node': 4.3.4
+  'postcss': 8.5.32
+  'framer-motion': 14.9.1
+  'magic-string': 1.4.5
+  '@tailwindcss/oxide': 4.3.4
+  'tapable': 2.3.3
+  'enhanced-resolve': 5.26.1
+  'csstype': 3.2.3
+  '@jridgewell/resolve-uri': 3.1.2
+  'motion-dom': 14.9.1
+  '@radix-ui/react-compose-refs': 1.1.5
+  caniuse-lite: 1.0.30001820
+  baseline-browser-mapping: 2.11.35
+ignoredOptionalDependencies:
+  - sharp

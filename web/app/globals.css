@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-screen: var(--font-geist-pixel-square), ui-monospace, monospace;
+  --color-wall: var(--wall);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-hover: var(--hover);
+  --color-screen: var(--screen);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-bar-1: var(--bar-1);
+  --color-bar-2: var(--bar-2);
+  --color-bar-3: var(--bar-3);
+  --color-bar-4: var(--bar-4);
+  --color-bar-5: var(--bar-5);
+  --color-bar-6: var(--bar-6);
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.4rem;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6rem;
+  --text-lg: 1.375rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 2rem;
+  --text-xl--line-height: 2.25rem;
+  --radius-control: 10px;
+  --radius-screen: 14px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --default-transition-duration: 150ms;
+  --default-transition-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+:root {
+  color-scheme: light;
+  --wall: oklch(0.955 0.003 250);
+  --paper: oklch(0.995 0.001 250);
+  --ink: oklch(0.2 0.008 260);
+  --soft: oklch(0.47 0.012 260);
+  --line: oklch(0.875 0.005 255);
+  --hover: oklch(0.935 0.004 255);
+  --screen: oklch(0.155 0.006 260);
+  --good: oklch(0.48 0.125 150);
+  --warn: oklch(0.5 0.11 70);
+  --bad: oklch(0.52 0.19 27);
+  --bar-1: oklch(0.84 0.165 90);
+  --bar-2: oklch(0.76 0.115 210);
+  --bar-3: oklch(0.7 0.16 148);
+  --bar-4: oklch(0.64 0.22 345);
+  --bar-5: oklch(0.62 0.215 27);
+  --bar-6: oklch(0.53 0.215 264);
+}
+
+.dark {
+  color-scheme: dark;
+  --wall: oklch(0.205 0.006 260);
+  --paper: oklch(0.245 0.007 260);
+  --ink: oklch(0.955 0.003 250);
+  --soft: oklch(0.73 0.01 255);
+  --line: oklch(0.355 0.009 260);
+  --hover: oklch(0.3 0.009 260);
+  --screen: oklch(0.125 0.005 260);
+  --good: oklch(0.78 0.14 150);
+  --warn: oklch(0.82 0.13 80);
+  --bad: oklch(0.74 0.15 25);
+}
+
+@layer base {
+  * { border-color: var(--line); }
+  html { background: var(--wall); color: var(--ink); scrollbar-color: var(--line) transparent; }
+  body { font-size: var(--text-sm); line-height: var(--text-sm--line-height); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--bar-1); color: oklch(0.2 0 0); }
+  input, textarea { caret-color: var(--bar-5); }
+  button, [role="button"], a, label { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  button:not(:disabled) { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .on-screen :focus-visible { outline-color: white; }
+  a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
+}
+
+/* A bar lights up from the bottom when its step is done. */
+@keyframes light-up { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes arrive { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.light-up { animation: light-up 300ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+.arrive { animation: arrive 250ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+.waiting { animation: fade-in 900ms ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) {
+  .light-up, .arrive { animation: fade-in 200ms linear both; }
+  .waiting { animation: none; }
+}
